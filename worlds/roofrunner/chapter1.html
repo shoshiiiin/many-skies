@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Kapitel 1: Die helle Sonne</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="chapter.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/",
+    "@pixiv/three-vrm": "https://cdn.jsdelivr.net/npm/@pixiv/three-vrm@3.7.0/lib/three-vrm.module.min.js"
+  },
+  "integrity": {
+    "https://cdn.jsdelivr.net/npm/@pixiv/three-vrm@3.7.0/lib/three-vrm.module.min.js": "sha384-MHp11l8dzSUIFP5LwUhgK1jUD0Ys3dG0XkQ/pbo4FGTKm7IJg6O4SYHCQWvGEsgY",
+    "https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/loaders/GLTFLoader.js": "sha384-jmhN0si8z6E7+h0t9KiwQ71oyrC3PhTpols1FXeN/vODuFa/L4bPIe9sLbOlhjq7",
+    "https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/utils/BufferGeometryUtils.js": "sha384-Rm97j4mcjlLkGsYC2LX3nZG9VU2R8lgK0QE+DmBr4thue+H7J+SHm+68If2ZLBVg",
+    "https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/utils/SkeletonUtils.js": "sha384-Pozn8j5+YFr3ak8Pm90ayqDrGYn/DV7vVs/YIIqzJhzeJT0LQksoS1fZQ5lfsYlw",
+    "https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.core.js": "sha384-mdKeCwPEcbDvzaxwhm+MVuLoMou+E7jQqrs4tmu/n8HBYPGI1kZt0MkJxlMR4zFM",
+    "https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js": "sha384-m8JoFX52V6NGv2usipnlLJKnJfL7IE8dbniPDDCSGSQv3Hm4n6PjfV6syVwfuoRc"
+  }
+}
+</script>
+</head><body data-mode="loading" data-side="sonne"><canvas id="view" aria-label="Spielbild"></canvas>
+<div id="hud"><p id="goal" role="status"></p><div id="foes"></div><div id="marker" hidden><i></i><b></b></div>
+<div id="self"><div id="dial"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="50" r="46"/><circle class="charge" cx="50" cy="50" r="46" pathLength="1"/><g class="coin"><circle class="silver" cx="50" cy="50" r="37"/><path class="gold" d="M50 13a37 37 0 0 1 0 74a18.500 18.500 0 0 1 0-37a18.500 18.500 0 0 0 0-37z"/><circle class="gold" cx="50" cy="31.500" r="5.500"/><circle class="silver" cx="50" cy="68.500" r="5.500"/></g></svg></div><div id="stats"><p id="side"></p><div id="life" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" data-label="life"><i></i></div><p id="tech" hidden><kbd>R</kbd> <b></b></p></div></div>
+<p id="tip" role="status"></p><p id="grab" data-t="grab"></p><div id="choice"><button id="b-give" type="button"><kbd>E</kbd><b></b></button><button id="b-take" type="button"><kbd>F</kbd><b></b></button></div>
+<div id="pads"><button id="p-tech" type="button" data-t="pads.tech"></button><button id="p-turn" type="button" data-t="pads.turn"></button><button id="p-dash" type="button" data-t="pads.dash"></button><button id="p-jump" type="button" data-t="pads.jump"></button><button id="p-hit" type="button" data-t="pads.hit"></button></div></div>
+<div id="talk" role="dialog" aria-live="polite"><p id="who"></p><p id="line"></p><p id="next"></p></div>
+<section id="title"><p class="over" data-t="chapter"></p><h1 data-t="title"></h1><p class="intro" data-t="intro"></p><div class="row"><button id="start" type="button"></button><button id="open-look" class="quiet" type="button" data-t="look"></button><button id="fresh" class="quiet plain" type="button" hidden></button></div><div id="help"></div></section>
+<section id="look" class="panel"><h2 data-t="look"></h2><label><span data-t="name"></span><input id="hero-name" maxlength="14" autocomplete="off" spellcheck="false"></label><h3 data-t="outfit"></h3><div id="outfits" class="picks"></div><h3 data-t="hair"></h3><div id="hairs" class="picks"></div><button id="look-ok" type="button" data-t="back"></button></section>
+<section id="forge" class="panel"><h2 data-t="forge.title"></h2><h3 data-t="forge.body"></h3><div id="bodies" class="picks three"></div><h3 data-t="forge.spirit"></h3><div id="spirits" class="picks three"></div><label><span data-t="forge.name"></span><input id="tech-name" autocomplete="off" spellcheck="false"></label><button id="forge-ok" type="button" data-t="forge.ok"></button></section>
+<section id="pause" class="panel"><h2 data-t="paused"></h2><div class="col"><button id="go" type="button" data-t="go"></button><button id="pause-look" class="quiet" type="button" data-t="look"></button><button id="pause-tech" class="quiet" type="button" data-t="forge.title"></button><button id="pause-fresh" class="quiet plain" type="button" data-t="restart"></button></div></section>
+<section id="end"><h2></h2><p id="end-text" class="intro"></p><dl></dl><p class="intro next"><b data-t="end.next"></b> <span data-t="end.nextSoon"></span></p><div class="row"><button id="roam" type="button" data-t="end.roam"></button><button id="again" class="quiet" type="button" data-t="end.again"></button></div></section>
+<button id="sound" type="button" aria-pressed="false" data-label="sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9z"/><path class="waves" fill="none" d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="mute" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+<section id="loader" role="status"><p id="load-text" data-t="loading"></p><div class="track"><i></i></div></section>
+<script type="module" src="src/chapter/main.js"></script></body></html>

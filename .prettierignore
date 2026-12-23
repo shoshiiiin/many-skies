@@ -1,0 +1,6 @@
+*.html
+*.md
+*.yml
+worlds/*/data
+media
+assets/fonts

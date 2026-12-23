@@ -1,0 +1,24 @@
+name: Pitch a world
+description: An idea for a new world. No code needed.
+labels: [world]
+body:
+  - type: textarea
+    id: minute
+    attributes: { label: What do you do in the first minute?, description: Tell it like a scene. }
+    validations: { required: true }
+  - type: textarea
+    id: special
+    attributes: { label: What can only this world do?, description: "One rule or power that makes it special. Roofrunner has the two skies." }
+    validations: { required: true }
+  - type: textarea
+    id: story
+    attributes: { label: Which story does it tell? }
+  - type: textarea
+    id: help
+    attributes: { label: What can you do yourself, and who are you looking for? }
+  - type: checkboxes
+    id: own
+    attributes:
+      label: Your own idea
+      options:
+        - { label: "It uses no characters, names, symbols or artwork from existing shows, games or manga.", required: true }

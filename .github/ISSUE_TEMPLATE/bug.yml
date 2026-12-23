@@ -1,0 +1,14 @@
+name: Something is broken
+description: A bug, a stuck story, an unfair fight.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes: { label: What happened, and what did you expect? }
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes: { label: How can we make it happen again? }
+  - type: input
+    id: device
+    attributes: { label: Device, browser, controller, placeholder: "MacBook Air M2, Chrome 143, PS5 controller" }

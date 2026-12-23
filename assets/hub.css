@@ -1,0 +1,168 @@
+@font-face {
+  font-family: Brush;
+  src: url(fonts/knewave-latin-400-normal.woff2) format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: Maru;
+  src: url(fonts/zen-maru-gothic-latin-500-normal.woff2) format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: Maru;
+  src: url(fonts/zen-maru-gothic-latin-900-normal.woff2) format('woff2');
+  font-weight: 900;
+  font-display: swap;
+}
+:root {
+  --night: #17132a;
+  --deep: #2c3269;
+  --paper: #fff3dd;
+  --sun: #f6b23c;
+  --ember: #c94b35;
+  --ink: #2a1c33;
+  --pad: clamp(20px, 5vw, 84px);
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+body {
+  font:
+    500 19px/1.5 Maru,
+    sans-serif;
+  color: var(--paper);
+  background: var(--night);
+}
+h1,
+h2,
+h3 {
+  font-family: Brush, cursive;
+  font-weight: 400;
+  line-height: 1;
+}
+a {
+  color: var(--sun);
+}
+:focus-visible {
+  outline: 4px solid var(--sun);
+  outline-offset: 4px;
+}
+header {
+  min-height: 86vh;
+  display: grid;
+  align-content: end;
+  gap: 20px;
+  padding: 40px var(--pad) 56px;
+  background:
+    linear-gradient(0deg, var(--night), transparent 58%),
+    url(../media/roofrunner.jpg) 50% 40% / cover;
+}
+h1 {
+  font-size: clamp(64px, 12vw, 190px);
+  line-height: 1.2;
+  -webkit-text-stroke: 0.09em var(--ink);
+  paint-order: stroke fill;
+}
+.lead {
+  max-width: 30em;
+  font-size: clamp(19px, 1.7vw, 25px);
+  text-wrap: pretty;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.button {
+  padding: 13px 26px 16px;
+  font:
+    400 27px/1 Brush,
+    cursive;
+  text-decoration: none;
+  color: var(--paper);
+  background: var(--ember);
+  border-radius: 4px 18px 4px 18px;
+  transition: transform 0.15s;
+}
+.button:hover {
+  transform: translateY(-3px);
+}
+.quiet {
+  background: var(--deep);
+}
+main {
+  display: grid;
+  gap: 34px;
+  padding: 40px var(--pad) 80px;
+}
+h2 {
+  font-size: clamp(36px, 4.4vw, 64px);
+}
+#worlds {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+  gap: 22px;
+  padding: 0;
+  list-style: none;
+}
+#worlds li {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  overflow: hidden;
+  padding-bottom: 24px;
+  background: var(--deep);
+  border-radius: 4px 26px 4px 26px;
+}
+#worlds img {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+}
+#worlds h3 {
+  font-size: 38px;
+}
+#worlds h3,
+#worlds p {
+  margin: 0 24px;
+}
+#worlds .button {
+  justify-self: start;
+  margin: 6px 24px 0;
+}
+#worlds .open {
+  align-content: center;
+  padding: 34px 0;
+  background: none;
+  border: 3px dashed rgb(255 243 221/0.35);
+}
+.idea {
+  display: grid;
+  gap: 16px;
+  max-width: 40em;
+}
+footer {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  padding: 24px var(--pad) 40px;
+}
+#lang {
+  margin-left: auto;
+  padding: 8px 16px;
+  font:
+    900 16px/1 Maru,
+    sans-serif;
+  color: var(--paper);
+  background: none;
+  border: 2px solid currentColor;
+  border-radius: 3px 12px 3px 12px;
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+}

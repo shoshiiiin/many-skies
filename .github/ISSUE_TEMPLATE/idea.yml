@@ -1,0 +1,11 @@
+name: Idea for an existing world
+description: A skill, a boss, a mission, a place, a line of dialogue.
+labels: [idea]
+body:
+  - type: textarea
+    id: idea
+    attributes: { label: Your idea }
+    validations: { required: true }
+  - type: textarea
+    id: why
+    attributes: { label: What makes it fun? }
