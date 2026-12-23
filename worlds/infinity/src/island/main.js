@@ -120,7 +120,7 @@ async function main() {
   renderer.info.autoReset = false;
   const scene = new THREE.Scene(),
     camera = new THREE.PerspectiveCamera(58, 1, 0.2, 3200),
-    store = testing ? { getItem: () => null, setItem() {} } : localStorage;
+    store = testing ? { getItem: () => null, setItem() {} } : stand.openStore();
   U.uSun.value.set(...SUN_DIR).normalize();
   U.uWind.value = 0.45;
   const state = {
@@ -483,6 +483,7 @@ async function main() {
   }
   function pause() {
     ui.mode('pause');
+    $('#saved').textContent = state.stored === false ? T.unsaved : T.saved;
     unsure();
     $('#pause-other').hidden = !get().ende;
     $('#pause-tech').hidden = !state.save.tech;
@@ -1093,10 +1094,29 @@ async function main() {
   }
 
   // ---- Start and menus
-  const START = () =>
+  const AT_SHRINE = () =>
     get().shrines.length
       ? beside(shrines.find((s) => s.id === get().last))
       : { at: [PLACE.klippe.x + 2, PLACE.klippe.y + 0.5, PLACE.klippe.z + 9], yaw: Math.PI };
+  /** Back to where the player stopped, on top of whatever stands there today. */
+  const START = () => {
+    const { here } = get();
+    if (!here) return AT_SHRINE();
+    return { at: [here.x, solids.top(here.x, here.z, here.y + 0.3), here.z], yaw: here.yaw };
+  };
+  /** Remembers the place, but only a safe one: feet on dry ground, no fight, no scene. */
+  function remember() {
+    const { x, y, z } = S.pos,
+      safe =
+        free() &&
+        !S.frozen &&
+        !foes.fighting &&
+        S.down <= 0 &&
+        S.state === 'ground' &&
+        solids.top(x, z, y + 0.3) > WATER;
+    if (safe) state.isle = { ...state.isle, here: { x, y, z, yaw: S.yaw } };
+    state.stored = stand.write(store, state.isle);
+  }
   function begin() {
     ui.mode('play');
     state.film = null;
@@ -1146,6 +1166,7 @@ async function main() {
       ende: null,
       fate: {},
       story: FORK - 1,
+      here: null,
       rifts: state.isle.rifts.filter((r) => FIRST_RIFTS.includes(r)),
     };
     stand.write(store, state.isle);
@@ -1452,7 +1473,7 @@ async function main() {
       foes.clear();
       shots.clearOrbs();
       skills.stop();
-      put(START());
+      put(AT_SHRINE());
       fight.revive();
       state.fadeTo = 0;
       state.fallen = 0;
@@ -1593,7 +1614,7 @@ async function main() {
         whereAmI();
         legends();
       }
-      if (state.running) stand.write(store, state.isle);
+      if (state.running) remember();
     }
     const l = picture.look;
     if (state.wave >= 0) {

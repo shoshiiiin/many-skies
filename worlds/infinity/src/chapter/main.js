@@ -12,6 +12,7 @@ import { loadClips } from '../rpg/clips.js';
 import { createHero } from '../rpg/hero.js';
 import { deed, sideOf } from '../rpg/soul.js';
 import { load, write, fresh } from '../rpg/save.js';
+import { openStore } from '../rpg/store.js';
 import { SUN, MOON } from '../rpg/rules.js';
 import { createCinema } from '../scene/film.js';
 import { wearOutfit, LOOK } from '../scene/dress.js';
@@ -51,7 +52,7 @@ async function main() {
   renderer.info.autoReset = false;
   const scene = new THREE.Scene(),
     camera = new THREE.PerspectiveCamera(58, 1, 0.15, 1400),
-    store = testing ? { getItem: () => null, setItem() {} } : localStorage,
+    store = testing ? { getItem: () => null, setItem() {} } : openStore(),
     sunAt = (y) => U.uSun.value.set(0.36, y, -0.9).normalize();
   sunAt(SUN_UP);
   U.uWind.value = 0.4;

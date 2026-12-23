@@ -269,9 +269,11 @@ export function createStory({
   // ---- The steps
   const ACTION = {
     async intro() {
-      await pause(2.6);
-      await talk('s_intro');
-      keep({ met: true });
+      if (!get().met) {
+        await pause(2.6);
+        await talk('s_intro');
+        keep({ met: true });
+      }
       A.busy = false;
       g.tip('start', 7);
       goal('shrine', g.shrine('klippe'));

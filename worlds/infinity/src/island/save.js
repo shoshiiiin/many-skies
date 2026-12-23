@@ -1,10 +1,11 @@
 // Save data of the island. It shares character, technique and path with chapter 1; only what happened on the island is stored here.
-import { PLACE, RIFTS } from './terrain.js';
+import { PLACE, RIFTS, HALF } from './terrain.js';
 import { stepsOf, FATES, PATHS_ALL, FORK, ENDS } from './steps.js';
 import { cleanSkills, reset } from './skills.js';
 import { LEGENDS, SELF } from './legends.js';
 import { cleanBag, cleanWorn } from './loot.js';
 import { cleanFigure, FIGURE } from './look.js';
+export { openStore } from '../rpg/store.js';
 export const KEY = 'dachlaeufer.insel.1',
   CRANES_MAX = 99;
 export const fresh = () => ({
@@ -13,6 +14,7 @@ export const fresh = () => ({
   cranes: [],
   xp: 0,
   last: 'klippe',
+  here: null,
   met: false,
   time: 0,
   story: 0,
@@ -29,6 +31,15 @@ export const fresh = () => ({
   worn: cleanWorn(null),
   chests: [],
 });
+const LOWEST = -20,
+  HIGHEST = 900;
+/** Where the hero stood last. Null means: start at the last shrine. */
+function cleanHere(v) {
+  const { x, y, z, yaw } = v && typeof v === 'object' ? v : {},
+    ok =
+      [x, y, z, yaw].every(Number.isFinite) && Math.max(Math.abs(x), Math.abs(z)) < HALF && y > LOWEST && y < HIGHEST;
+  return ok ? { x, y, z, yaw } : null;
+}
 const list = (v, ok) => [...new Set(Array.isArray(v) ? v : [])].filter(ok);
 export function clean(raw) {
   const r = raw && typeof raw === 'object' ? raw : {},
@@ -62,6 +73,7 @@ export function clean(raw) {
     cranes: list(r.cranes, (n) => Number.isInteger(n) && n >= 0 && n < CRANES_MAX),
     xp: Math.round(num(r.xp, 1e6)),
     last: shrines.includes(r.last) ? r.last : 'klippe',
+    here: cleanHere(r.here),
     met: told && r.met === true,
     time: num(r.time, 1e7),
   };

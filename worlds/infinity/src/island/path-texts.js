@@ -174,6 +174,8 @@ export const WAYS = {
       ],
     },
     otherWay: 'Einen anderen Weg gehen',
+    saved: 'Dein Spielstand wird automatisch in diesem Browser gespeichert.',
+    unsaved: 'Dieser Browser erlaubt kein Speichern. Dein Fortschritt geht beim Schließen verloren.',
   },
   en: {
     acts: {
@@ -346,5 +348,7 @@ export const WAYS = {
       ],
     },
     otherWay: 'Take another road',
+    saved: 'Your progress is saved in this browser automatically.',
+    unsaved: 'This browser does not allow saving. Your progress is lost when you close it.',
   },
 };

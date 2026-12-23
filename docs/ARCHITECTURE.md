@@ -29,7 +29,7 @@ ui/           styles; tokens.css holds what differs from assets/tokens.css
 | `legends.js`, `outfits.js`, `wardrobe.js`, `headgear.js`, `look.js` | legends and the look of characters |
 | `loot.js`, `finds.js` | loot rules; chests, animals, drops |
 | `pad.js`, `menu.js` | controllers; menus, skill bar, wheel |
-| `save.js` | save data; everything that is read is checked first |
+| `save.js` | save data, written about twice a second: story, loot, look and the last safe place; everything that is read is checked first |
 
 Files that contain only data and rules have no three.js in them and are tested with `npm test`.
 

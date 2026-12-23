@@ -235,6 +235,12 @@ input::placeholder {
   color: var(--text-dim);
 }
 
+.note {
+  margin: var(--s4) 0 0;
+  color: var(--text-dim);
+  font-size: var(--t-sm);
+}
+
 /* Volume: three glass tubes */
 #mixer {
   display: grid;

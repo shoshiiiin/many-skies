@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { clean, fresh, powerOf, levelOf, hardness } from '../src/island/save.js';
+import { clean, fresh, load, write, openStore, powerOf, levelOf, hardness } from '../src/island/save.js';
 import { WORLD_TEXTS } from '../src/island/texts.js';
 import { PLACE, RIFTS } from '../src/island/terrain.js';
 import { stepsOf, stepIndex, openRift, stageOf, moodOf, PATHS_ALL, FORK, ENDS, SPOT } from '../src/island/steps.js';
@@ -116,6 +116,45 @@ test('A broken save is discarded instead of loaded', () => {
 });
 test('A fresh save passes validation unchanged', () =>
   assert.deepEqual(clean(JSON.parse(JSON.stringify(fresh()))), fresh()));
+const memory = () => {
+  const m = new Map();
+  return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => void m.set(k, v) };
+};
+test('Loading brings you back to the exact place where you stopped', () => {
+  const store = memory(),
+    here = { x: 351.25, y: 14.5, z: -334, yaw: 1.5 };
+  assert.ok(write(store, { ...fresh(), story: 3, here }));
+  assert.deepEqual([load(store).here, load(store).story], [here, 3]);
+});
+test('A place outside the island or with broken numbers is dropped, the rest of the save stays', () => {
+  const good = { x: 1, y: 2, z: 3, yaw: 0 };
+  for (const here of [
+    null,
+    'x',
+    [],
+    {},
+    { ...good, x: 5000 },
+    { ...good, y: -90 },
+    { ...good, z: null },
+    { ...good, yaw: '1' },
+  ]) {
+    const s = clean({ ...fresh(), story: 2, xp: 90, here });
+    assert.deepEqual([s.here, s.story, s.xp], [null, 2, 90], JSON.stringify(here));
+  }
+});
+test('Saves from before places were stored still load', () => {
+  const { here, ...old } = fresh();
+  assert.equal(here, null);
+  assert.equal(clean({ ...old, story: 4, shrines: ['klippe'] }).story, 4);
+  assert.equal(clean(old).here, null);
+});
+test('A browser that blocks storage does not stop the game', () => {
+  const store = openStore(() => {
+    throw new Error('blocked');
+  });
+  assert.equal(load(store), null);
+  assert.equal(write(store, fresh()), false);
+});
 test('Old saves without a story keep shrines and level', () => {
   const s = clean({ shrines: ['klippe', 'hafen'], rifts: ['wiese'], cranes: [1, 2], xp: 300, met: true });
   assert.deepEqual([s.shrines.length, s.rifts, s.xp, s.story, s.made], [2, [], 300, 0, false]);
