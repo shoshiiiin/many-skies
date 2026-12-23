@@ -170,7 +170,8 @@ export function createAdventure({ foes, keeper, arena, solids, world, S, get, ke
         };
       if (A.camp) return { key: foes.kneeling.length && !alive().length ? 'choose' : 'camp', at: null };
       if (A.mark) return { key: 'mark', at: A.mark };
-      return g.story().goal() ?? { key: 'free', at: null };
+      // between two steps there is no goal; only after the last one the island is free
+      return g.story().goal() ?? { key: g.story().step === 'frei' ? 'free' : null, at: null };
     },
     update(dt) {
       rifts(dt);

@@ -1,6 +1,6 @@
 // Counts visits and players and shows both numbers. What is sent and kept: docs/PRIVACY.md.
+export const SERVICE = 'https://many-skies-counter.shoshin-business.workers.dev';
 const HOME = 'shoshiiiin.github.io',
-  SERVICE = 'https://many-skies-counter.shoshin-business.workers.dev',
   LOCAL = 'http://localhost:8787',
   PATIENCE = 6000;
 

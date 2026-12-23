@@ -9,6 +9,8 @@ test('every listed world has a page, a cover and texts in English and German', (
   for (const world of worlds) {
     assert.match(world.path, /^worlds\/[a-z0-9-]+\/$/);
     assert.ok(existsSync(new URL(`${world.path}index.html`, root)), `${world.id}: index.html is missing`);
+    assert.match(world.cover, /^(?:media|worlds)\/[\w./-]+\.(?:jpg|png|webp)$/);
+    assert.doesNotMatch(world.cover, /\.\./);
     assert.ok(existsSync(new URL(world.cover, root)), `${world.id}: cover is missing`);
     for (const lang of ['en', 'de'])
       assert.ok(world.title[lang] && world.summary[lang], `${world.id}: ${lang} text is missing`);

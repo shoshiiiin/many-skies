@@ -26,6 +26,8 @@ worlds/your-world/
 
 Add an entry to `worlds.json` and a 16:9 cover to `media/`.
 
+Then run `npm run policy`. It writes a security rule into every page, so the browser runs only your files and the libraries listed with a hash in your import map. Keep code and styles in files, not in HTML attributes.
+
 ## Towards connected worlds
 
 One day a rift should lead from one world into the next. Nothing about this is fixed yet. The idea: worlds hand over a small, open description of a character (name, look, level, good or evil), and each world translates it into its own rules. If you care about this, join the discussion in the issues.

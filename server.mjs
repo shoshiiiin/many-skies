@@ -1,8 +1,10 @@
 // Tiny static server for local development. Start: npm start, then http://localhost:4900
 import { createServer } from 'node:http';
-import { readFile, stat } from 'node:fs/promises';
-import { extname, join, normalize, sep } from 'node:path';
+import { readFile } from 'node:fs/promises';
+import { extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { SERVICE } from './assets/counter.js';
+import { findFile, isLocalHost } from './tools/files.mjs';
 
 const ROOT = fileURLToPath(new URL('.', import.meta.url));
 const PORT = Number(process.env.PORT ?? 4900);
@@ -22,20 +24,22 @@ const TYPES = {
   '.bin': 'application/octet-stream',
 };
 
+/** The published pages may only talk to the real counter; here they may also reach one started with wrangler. */
+const allowLocalCounter = (html) => String(html).replace(SERVICE, `${SERVICE} http://localhost:8787`);
+
 const server = createServer(async (req, res) => {
   try {
     const { pathname, search } = new URL(req.url, 'http://localhost');
-    const path = normalize(join(ROOT, decodeURIComponent(pathname)));
-    if (req.method !== 'GET' || !path.startsWith(ROOT) || path.includes(`${sep}.`)) throw new Error('not allowed');
-    const isFolder = (await stat(path)).isDirectory();
-    if (isFolder && !pathname.endsWith('/')) {
-      res.writeHead(301, { location: `${pathname.replace(/^\/+/, '/')}/${search}` }).end();
+    if (req.method !== 'GET' || !isLocalHost(req.headers.host)) throw new Error('not allowed');
+    const { file, redirect } = await findFile(ROOT, pathname);
+    if (redirect) {
+      res.writeHead(301, { location: redirect + search }).end();
       return;
     }
-    const file = isFolder ? join(path, 'index.html') : path;
     const type = TYPES[extname(file)];
     if (!type) throw new Error('not allowed');
-    const body = await readFile(file);
+    const raw = await readFile(file),
+      body = type.startsWith('text/html') ? allowLocalCounter(raw) : raw;
     res
       .writeHead(200, { 'content-type': type, 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' })
       .end(body);

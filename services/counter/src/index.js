@@ -1,6 +1,6 @@
 // Counts visits and players. No cookies, no stored addresses: see docs/PRIVACY.md.
 import { DurableObject } from 'cloudflare:workers';
-import { createTally } from './tally.js';
+import { createTally, network } from './tally.js';
 
 const ROUTES = { '/visit': 'visits', '/play': 'players' };
 const LONGEST_AGENT = 300;
@@ -20,8 +20,9 @@ export class Counter extends DurableObject {
     return result;
   }
   /** Shortly after midnight UTC: forget everyone who was here yesterday, even if nobody comes today. */
-  alarm() {
-    this.tally.forget(Date.now());
+  async alarm() {
+    const now = Date.now();
+    if (this.tally.forget(now)) await this.ctx.storage.setAlarm(nextMidnight(now));
   }
 }
 const nextMidnight = (now) => new Date(now).setUTCHours(24, 0, 5, 0);
@@ -48,7 +49,7 @@ export default {
       const reads = request.method === 'GET' && pathname === '/';
       if (!kind && !reads) return answer(404, { error: 'Not found' }, origin);
       const ip = request.headers.get('CF-Connecting-IP') ?? '',
-        { success } = await env.LIMIT.limit({ key: ip });
+        { success } = await env.LIMIT.limit({ key: network(ip) });
       if (!success) return answer(429, { error: 'Too many requests' }, origin);
       if (reads) return answer(200, await counter.totals(), origin);
       const agent = (request.headers.get('User-Agent') ?? '').slice(0, LONGEST_AGENT);

@@ -16,12 +16,14 @@ function storage() {
 }
 const DAY = 86_400_000,
   NOON = Date.UTC(2026, 11, 23, 12);
+/** Always the same key, so that no two test guests share a value by chance. */
+const create = (store) => createTally(store, () => 'test');
 const guest = (ip = '203.0.113.7', agent = 'Firefox') => ({ ip, agent });
 
-test('starts at zero', () => assert.deepEqual(createTally(storage()).totals(), { visits: 0, players: 0 }));
+test('starts at zero', () => assert.deepEqual(create(storage()).totals(), { visits: 0, players: 0 }));
 
 test('the same person counts once a day, on the next day again', () => {
-  const tally = createTally(storage());
+  const tally = create(storage());
   for (let i = 0; i < 5; i++) tally.add('visits', guest(), NOON + i);
   assert.equal(tally.totals().visits, 1);
   tally.add('visits', guest(), NOON + DAY);
@@ -29,33 +31,33 @@ test('the same person counts once a day, on the next day again', () => {
 });
 
 test('visiting and playing are counted apart', () => {
-  const tally = createTally(storage());
+  const tally = create(storage());
   tally.add('visits', guest(), NOON);
   assert.deepEqual(tally.add('players', guest(), NOON), { visits: 1, players: 1 });
 });
 
 test('two browsers behind one address are two people', () => {
-  const tally = createTally(storage());
+  const tally = create(storage());
   tally.add('visits', guest('203.0.113.7', 'Firefox'), NOON);
   tally.add('visits', guest('203.0.113.7', 'Safari'), NOON);
   assert.equal(tally.totals().visits, 2);
 });
 
 test('one network cannot push the number up by inventing browsers', () => {
-  const tally = createTally(storage());
+  const tally = create(storage());
   for (let i = 0; i < MOST_PER_NETWORK * 3; i++) tally.add('visits', guest('203.0.113.7', `bot ${i}`), NOON);
   assert.equal(tally.totals().visits, MOST_PER_NETWORK);
 });
 
 test('unknown things are not counted', () => {
-  const tally = createTally(storage());
+  const tally = create(storage());
   assert.throws(() => tally.add('visits; drop table totals', guest(), NOON));
   assert.deepEqual(tally.totals(), { visits: 0, players: 0 });
 });
 
 test('addresses are never stored, and nothing about a person survives the day', () => {
   const store = storage(),
-    tally = createTally(store);
+    tally = create(store);
   tally.add('visits', guest('203.0.113.7', 'Firefox'), NOON);
   const dump = () => JSON.stringify(['day', 'seen', 'totals'].map((t) => store.db.prepare(`SELECT * FROM ${t}`).all()));
   assert.doesNotMatch(dump(), /203\.0\.113|Firefox/);
@@ -69,8 +71,24 @@ test('addresses are never stored, and nothing about a person survives the day', 
 
 test('totals survive a restart', () => {
   const store = storage();
-  createTally(store).add('players', guest(), NOON);
-  assert.equal(createTally(store).totals().players, 1);
+  create(store).add('players', guest(), NOON);
+  assert.equal(create(store).totals().players, 1);
+});
+
+test('what is kept is too short to find out who it was', () => {
+  const store = storage(),
+    tally = create(store);
+  for (let i = 0; i < 40; i++) tally.add('visits', guest(`203.0.113.${i}`, 'Firefox'), NOON);
+  for (const { network: net, person } of store.db.prepare('SELECT network, person FROM seen').all())
+    assert.ok(net.length + person.length <= 6, 'at most 24 bits: many thousands of addresses fit every value');
+});
+
+test('says whether there is still someone to forget', () => {
+  const tally = create(storage());
+  assert.equal(tally.forget(NOON), false);
+  tally.add('visits', guest(), NOON);
+  assert.equal(tally.forget(NOON), true);
+  assert.equal(tally.forget(NOON + DAY), false);
 });
 
 test('an IPv6 household is one network, however the address is written', () => {
