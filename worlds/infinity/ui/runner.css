@@ -1,0 +1,99 @@
+/* The first prototype, a chase over the roofs: its own small display. */
+#quest {
+  position: absolute;
+  left: var(--page);
+  top: max(var(--page), env(safe-area-inset-top));
+  display: flex;
+  align-items: center;
+  gap: var(--s4);
+  padding: var(--s3) var(--s5);
+  border-radius: var(--r-full);
+  font-weight: 640;
+  text-shadow: var(--text-shadow);
+}
+#bells {
+  display: flex;
+  gap: var(--s2);
+}
+#bells i {
+  width: 26px;
+  height: 30px;
+  background: var(--lift-3);
+  clip-path: path(
+    'M13 0c1.700 0 3 1.300 3 3 5 1.500 7 6 7 11 0 5 1 7 3 9H0c2-2 3-4 3-9C3 9 5 4.500 10 3c0-1.700 1.300-3 3-3zM9 25h8c0 3-1.500 5-4 5s-4-2-4-5z'
+  );
+  transition: background var(--calm);
+}
+#bells i.on {
+  background: var(--sun);
+}
+#map-ring {
+  position: absolute;
+  right: var(--page);
+  top: max(var(--page), env(safe-area-inset-top));
+  width: clamp(120px, 13vw, 176px);
+  aspect-ratio: 1;
+  padding: var(--s2);
+  border-radius: 50%;
+}
+#map {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+#breath {
+  position: absolute;
+  left: var(--page);
+  bottom: max(var(--page), env(safe-area-inset-bottom));
+  display: grid;
+  gap: var(--s2);
+  font-size: var(--t-sm);
+  font-weight: 620;
+  text-shadow: var(--text-shadow);
+}
+#breath div {
+  --fill: 1;
+  --flow: x;
+  --tone: var(--moon);
+  width: min(270px, 36vw);
+  height: 28px;
+  border-radius: var(--r-full);
+}
+#breath.low div {
+  --tone: var(--danger);
+  --lit: 0.5;
+}
+#arrow {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+#arrow:before {
+  content: '';
+  position: absolute;
+  left: -12px;
+  top: -26px;
+  width: 24px;
+  height: 22px;
+  background: var(--sun);
+  clip-path: polygon(50% 100%, 0 0, 50% 26%, 100% 0);
+}
+[data-touch='true'] #keys {
+  display: none;
+}
+[data-touch='true'] #touch-help {
+  display: block;
+}
+[data-touch='true'] #pads {
+  display: flex;
+  align-items: flex-end;
+}
+[data-touch='true'] #pads button {
+  width: 88px;
+  height: 88px;
+}
+[data-touch='true'] #pads #b-gust {
+  width: 72px;
+  height: 72px;
+}

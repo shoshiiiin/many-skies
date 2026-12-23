@@ -16,10 +16,11 @@ By contributing you agree that your code is released under the MIT license.
 | You like to | Good places to start |
 |---|---|
 | play | Play a full path and report where it was boring, unfair or broken |
-| write | Village voices, missions, new branches: `worlds/roofrunner/src/island/story-texts.js`, `path-texts.js` |
+| write | Village voices, missions, new branches: `worlds/infinity/src/island/story-texts.js`, `path-texts.js` |
 | design | Hairstyles, hats, outfits: `headgear.js`, `outfits.js`, `look.js` |
 | code | Skills (`skills.js`, `skill-effects.js`), bosses (`chapter/keeper.js`, `chapter/foes.js`) |
-| translate | Every text exists in English and German side by side. A third language needs a small refactoring first, help is welcome |
+| translate | Add your language: see [Another language](#another-language) |
+| compose | Melodies are short lines of text in `worlds/infinity/src/audio/score.js`, sounds are in `effects.js` |
 | test hardware | Real controllers and phones. So far controllers were only simulated |
 
 ## Your first change
@@ -48,8 +49,15 @@ await playPath(['riss', 'sturz'], true);   // the test bot plays a whole path
 - Keep them small, one idea each. For anything big, open an issue first.
 - `npm test` passes, and you have played what you changed.
 - For visible changes, add a screenshot or a short clip.
-- Every text needs English and German. If you only speak one of them, say so, someone will help.
+- No text and no colour directly in the code: texts go into the text files, interface colours and distances into `tokens.css`, colours of the 3D world into `src/palette/`. The tests tell you if something slipped through.
+- Every text needs English. Other languages may be incomplete, English fills the gaps.
 - Aim for 60 frames per second. New objects should be instanced or merged.
+
+## Another language
+
+1. Add its code and its own name to `NAMES` in `assets/language.js`, for example `fr: 'Français'`.
+2. Add a block with the same code to the text files (`assets/hub-texts.js`, `worlds/infinity/src/**/*texts.js`, `worlds.json`). Start small: whatever is missing appears in English.
+3. Open the page with `?lang=fr`, then run `npm test`.
 
 ## A new world
 

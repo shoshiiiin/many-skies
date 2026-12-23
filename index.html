@@ -7,15 +7,21 @@
 <meta name="description" content="An open platform for anime-inspired browser games. Many worlds, built together.">
 <meta property="og:title" content="Many Skies">
 <meta property="og:description" content="An open platform for anime-inspired browser games. Many worlds, built together.">
-<meta property="og:image" content="media/roofrunner.jpg">
+<meta property="og:image" content="media/infinity.jpg">
 <link rel="icon" href="data:,">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-latin-variable.woff2" crossorigin>
+<link rel="stylesheet" href="assets/tokens.css">
 <link rel="stylesheet" href="assets/hub.css">
 </head>
 <body>
 <header>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div id="languages" role="group" data-label="language"></div>
   <h1>Many Skies</h1>
-  <p class="lead" data-t="lead"></p>
-  <nav><a class="button" id="play" data-t="play"></a><a class="button quiet" data-link="repo" data-t="build"></a></nav>
+  <div class="intro">
+    <p class="lead" data-t="lead"></p>
+    <nav><a class="button" id="play" data-t="play"></a><a class="button quiet" data-link="repo" data-t="build"></a></nav>
+  </div>
 </header>
 <main>
   <h2 data-t="worlds"></h2>
@@ -27,7 +33,7 @@
     <p><a data-link="guide" data-t="guide"></a></p>
   </section>
 </main>
-<footer><a data-link="repo">GitHub</a><a data-link="credits" data-t="credits"></a><button type="button" id="lang"></button></footer>
+<footer><a data-link="repo">GitHub</a><a data-link="credits" data-t="credits"></a></footer>
 <script type="module" src="assets/hub.js"></script>
 </body>
 </html>

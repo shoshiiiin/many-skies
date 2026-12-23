@@ -1,13 +1,13 @@
 [
   {
-    "id": "roofrunner",
-    "title": { "en": "Roofrunner", "de": "Dachläufer" },
+    "id": "infinity",
+    "title": { "en": "Infinity", "de": "Infinity" },
     "summary": {
       "en": "A ninja island with two skies. Turn the sun into the moon, fight body and mind, and choose who you become.",
       "de": "Eine Ninja-Insel mit zwei Himmeln. Dreh die Sonne zum Mond, kämpfe gegen Körper und Geist und entscheide, wer du wirst."
     },
-    "path": "worlds/roofrunner/",
-    "cover": "media/roofrunner.jpg",
+    "path": "worlds/infinity/",
+    "cover": "media/infinity.jpg",
     "status": "playable",
     "input": ["keyboard", "controller", "touch"]
   }

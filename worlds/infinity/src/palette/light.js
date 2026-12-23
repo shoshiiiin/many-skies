@@ -1,0 +1,50 @@
+export const LIGHT_COLORS = {
+  // sky and sun per time of day
+  day: { sun: '#ffdca6', sky: '#8fbdf2', ground: '#7d9a58', fill: '#ffe2c4' },
+  night: { sun: '#a8c6ff', sky: '#4f66cc', ground: '#2f3f7c', fill: '#9fb4ff' },
+  white: '#fff',
+  skyMaskSolid: '#000',
+  // foes, rifts and attack tones
+  foe: { swallowSpark: '#160812', summonSpark: '#1a1022', summonRing: '#ff4a3a' },
+  rift: { glow: '#a24bff' },
+  tone: { ember: '#ff5a3a', amber: '#ffb84a', pale: '#cfd6ff', red: '#ff3a3a', jade: '#c8ffd0', gold: '#ffd24a' },
+  lightRing: '#ffb648',
+  // chests, gems and animals
+  chest: { wood: '#8a4f2c', woodDark: '#5a3020', gold: '#f2b63c', openGlow: '#ffcf62' },
+  fox: { fur: '#e8762c', belly: '#fff2de', dark: '#3a2420', eye: '#1a1014' },
+  deer: { fur: '#b8794a', belly: '#f6e4cc', dark: '#4a2e22', antler: '#ffd27a', eye: '#1a1014' },
+  gem: '#ffffff',
+  animal: { catchSpark: '#fff0c8' },
+  // the lord and his echo
+  lord: {
+    cloth: '#2a1a4a',
+    dark: '#120a24',
+    trim: '#b06cff',
+    red: '#7a2be0',
+    pants: '#1a1030',
+    under: '#0a0614',
+    wrap: '#6d5a94',
+    sash: '#a24bff',
+    metal: '#d9b8ff',
+    hair: '#e8dcff',
+    iris: '#c05cff',
+    shoe: '#0c0818',
+  },
+  lordEcho: {
+    face: '#d9c2ff',
+    horn: '#3a1a6a',
+    rag: '#4a2a8a',
+    skin: '#2a1c44',
+    collar: ['#a24bff', '#3a1a6a'],
+    glow: '#e0b8ff',
+  },
+  // effects and messages of the island
+  dust: { moon: '#9fb0e0', wet: '#ffffff', dry: '#ecd9b4' },
+  soul: { bright: '#ffe2a0', dark: '#2a0616', darkIris: '#e0203c' },
+  toast: { point: '#ffb12e', pad: '#5fc7a8' },
+  cheerSpark: '#ffcf62',
+  healRing: '#c22a4a',
+  healSpark: '#3a0a22',
+  strikeTones: ['#ffd68a', '#fff3d0', '#ffd68a'],
+  finisher: { arc: '#d02050', spark: '#1a0612' },
+};

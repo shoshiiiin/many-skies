@@ -5,7 +5,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 const root = new URL('../', import.meta.url);
 const worlds = JSON.parse(readFileSync(new URL('worlds.json', root), 'utf8'));
 
-test('every listed world has a page, a cover and texts in both languages', () => {
+test('every listed world has a page, a cover and texts in English and German', () => {
   for (const world of worlds) {
     assert.match(world.path, /^worlds\/[a-z0-9-]+\/$/);
     assert.ok(existsSync(new URL(`${world.path}index.html`, root)), `${world.id}: index.html is missing`);
@@ -16,7 +16,12 @@ test('every listed world has a page, a cover and texts in both languages', () =>
 });
 
 test('every world folder is listed', () => {
-  const folders = readdirSync(new URL('worlds/', root), { withFileTypes: true }).filter((f) => f.isDirectory());
+  // a folder that only forwards to a renamed world does not count
+  const isForward = (name) =>
+      readFileSync(new URL(`worlds/${name}/index.html`, root), 'utf8').includes('location.replace('),
+    folders = readdirSync(new URL('worlds/', root), { withFileTypes: true }).filter(
+      (f) => f.isDirectory() && !isForward(f.name),
+    );
   assert.deepEqual(folders.map((f) => f.name).sort(), worlds.map((w) => w.id).sort());
 });
 

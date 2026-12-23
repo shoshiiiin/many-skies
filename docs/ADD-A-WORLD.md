@@ -17,7 +17,8 @@ worlds/your-world/
 
 - Load libraries with a fixed version and an integrity hash, or put them in the folder with their license.
 - Use relative paths. The site does not run at the root of its domain.
-- Read the language from `?lang=en` or `?lang=de`, then from the browser.
+- Start in English. Take the language from `?lang=…` with `pickLanguage` in `assets/language.js`, and never write visible text directly into the code.
+- You may use the look of the platform: link `assets/tokens.css` and override what should be different in your world.
 - Tests named `worlds/your-world/test/*.test.mjs` run automatically.
 - Respect `prefers-reduced-motion`, and start with sound off.
 

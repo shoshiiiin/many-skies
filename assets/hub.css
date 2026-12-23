@@ -1,168 +1,273 @@
-@font-face {
-  font-family: Brush;
-  src: url(fonts/knewave-latin-400-normal.woff2) format('woff2');
-  font-display: swap;
-}
-@font-face {
-  font-family: Maru;
-  src: url(fonts/zen-maru-gothic-latin-500-normal.woff2) format('woff2');
-  font-weight: 500;
-  font-display: swap;
-}
-@font-face {
-  font-family: Maru;
-  src: url(fonts/zen-maru-gothic-latin-900-normal.woff2) format('woff2');
-  font-weight: 900;
-  font-display: swap;
-}
-:root {
-  --night: #17132a;
-  --deep: #2c3269;
-  --paper: #fff3dd;
-  --sun: #f6b23c;
-  --ember: #c94b35;
-  --ink: #2a1c33;
-  --pad: clamp(20px, 5vw, 84px);
-}
+/* Start page. Values come from tokens.css. The picture and the glass lens are drawn by lens.js. */
 * {
   box-sizing: border-box;
   margin: 0;
 }
+html {
+  background: var(--ink);
+  scroll-behavior: smooth;
+}
 body {
-  font:
-    500 19px/1.5 Maru,
-    sans-serif;
-  color: var(--paper);
-  background: var(--night);
+  --side: clamp(20px, 5.4vw, 96px);
+  font: 460 var(--t-md) / 1.55 var(--font);
+  color: var(--text);
+  background: linear-gradient(180deg, var(--ink) 0 60vh, var(--ink-soft) 130vh, var(--sky-night));
+  -webkit-font-smoothing: antialiased;
 }
 h1,
 h2,
 h3 {
-  font-family: Brush, cursive;
-  font-weight: 400;
+  font-stretch: var(--wide);
+  font-weight: 740;
   line-height: 1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
 }
 a {
-  color: var(--sun);
+  color: var(--text);
+  text-underline-offset: 0.25em;
 }
 :focus-visible {
-  outline: 4px solid var(--sun);
+  outline: 3px solid var(--text);
   outline-offset: 4px;
 }
+
+/* Hero */
 header {
-  min-height: 86vh;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100svh;
   display: grid;
-  align-content: end;
-  gap: 20px;
-  padding: 40px var(--pad) 56px;
-  background:
-    linear-gradient(0deg, var(--night), transparent 58%),
-    url(../media/roofrunner.jpg) 50% 40% / cover;
+  align-content: space-between;
+  gap: var(--s7);
+  padding: clamp(76px, 12vh, 132px) var(--side) clamp(28px, 6vh, 64px);
+  background: url(../media/skies-day.webp) 50% 42% / cover;
+}
+#sky {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+#sky[data-ready] {
+  opacity: 1;
+}
+header:before {
+  content: '';
+  position: absolute;
+  inset: 45% 0 0;
+  z-index: -2;
+  background: linear-gradient(0deg, var(--ink), var(--clear));
 }
 h1 {
-  font-size: clamp(64px, 12vw, 190px);
-  line-height: 1.2;
-  -webkit-text-stroke: 0.09em var(--ink);
-  paint-order: stroke fill;
+  font-size: clamp(3.4rem, 13.2vw, 15rem);
+  letter-spacing: -0.055em;
+  line-height: 0.86;
+  margin-left: -0.05em;
+  width: fit-content;
+  color: var(--sky-night);
+}
+h1[data-window] {
+  color: var(--clear);
+}
+.intro {
+  display: grid;
+  gap: var(--s6);
+  max-width: 41rem;
 }
 .lead {
-  max-width: 30em;
-  font-size: clamp(19px, 1.7vw, 25px);
+  font-size: clamp(1.125rem, 1.5vw, 1.4375rem);
+  line-height: 1.45;
   text-wrap: pretty;
+  text-shadow: var(--text-shadow);
 }
 nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
+  gap: var(--s2);
 }
 .button {
-  padding: 13px 26px 16px;
-  font:
-    400 27px/1 Brush,
-    cursive;
+  display: inline-block;
+  padding: var(--s4) var(--s6);
+  font-size: var(--t-lg);
+  font-weight: 680;
+  line-height: 1.1;
   text-decoration: none;
-  color: var(--paper);
-  background: var(--ember);
-  border-radius: 4px 18px 4px 18px;
-  transition: transform 0.15s;
+  color: var(--on-light);
+  background: var(--sun);
+  border-radius: var(--r-full);
+  transition:
+    transform var(--quick) var(--ease),
+    background-color var(--quick);
 }
 .button:hover {
-  transform: translateY(-3px);
+  background: var(--sun-light);
+}
+.button:active {
+  transform: scale(0.97);
+}
+.quiet,
+#languages,
+.plate {
+  background: var(--smoke);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  backdrop-filter: blur(20px) saturate(1.6);
+  box-shadow:
+    inset 0 0 0 1px var(--edge),
+    inset 0 1px 0 var(--edge-strong);
 }
 .quiet {
-  background: var(--deep);
+  color: var(--text);
 }
+.quiet:hover {
+  color: var(--on-light);
+}
+#languages {
+  position: absolute;
+  top: var(--page);
+  right: var(--side);
+  display: flex;
+  padding: var(--s1);
+  border-radius: var(--r-full);
+}
+#languages a {
+  padding: var(--s2) var(--s4);
+  font-size: var(--t-sm);
+  font-weight: 620;
+  line-height: 1.3;
+  text-decoration: none;
+  border-radius: var(--r-full);
+}
+#languages [aria-current] {
+  color: var(--on-light);
+  background: var(--text);
+}
+
+/* Worlds */
 main {
   display: grid;
-  gap: 34px;
-  padding: 40px var(--pad) 80px;
+  gap: 0;
+  padding: clamp(56px, 11vh, 120px) var(--side);
 }
 h2 {
-  font-size: clamp(36px, 4.4vw, 64px);
+  font-size: var(--t-3xl);
+  margin-bottom: var(--s6);
 }
 #worlds {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
-  gap: 22px;
+  grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+  gap: var(--s5);
   padding: 0;
   list-style: none;
 }
 #worlds li {
-  display: grid;
-  align-content: start;
-  gap: 12px;
+  position: relative;
   overflow: hidden;
-  padding-bottom: 24px;
-  background: var(--deep);
-  border-radius: 4px 26px 4px 26px;
+  min-height: min(66vh, 620px);
+  border-radius: var(--r-xl);
 }
 #worlds img {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  aspect-ratio: 16/9;
+  height: 100%;
   object-fit: cover;
 }
-#worlds h3 {
-  font-size: 38px;
+.plate {
+  position: absolute;
+  left: var(--s4);
+  bottom: var(--s4);
+  display: grid;
+  gap: var(--s3);
+  justify-items: start;
+  max-width: min(27rem, calc(100% - var(--s4) * 2));
+  padding: var(--s5) var(--s6) var(--s6);
+  border-radius: var(--r-lg);
 }
-#worlds h3,
+#worlds h3 {
+  font-size: var(--t-2xl);
+}
 #worlds p {
-  margin: 0 24px;
+  color: var(--text-soft);
+  text-wrap: pretty;
 }
 #worlds .button {
-  justify-self: start;
-  margin: 6px 24px 0;
+  margin-top: var(--s2);
+  padding: var(--s3) var(--s6);
+  font-size: var(--t-md);
 }
 #worlds .open {
-  align-content: center;
-  padding: 34px 0;
-  background: none;
-  border: 3px dashed rgb(255 243 221/0.35);
-}
-.idea {
   display: grid;
-  gap: 16px;
-  max-width: 40em;
+  align-content: end;
+  justify-items: start;
+  gap: var(--s3);
+  padding: var(--s6);
+  background: linear-gradient(170deg, var(--sky-night), var(--sky-dusk) 62%, var(--sky-dawn) 118%);
+}
+#worlds .open .button {
+  background: var(--text);
+}
+
+/* Where this is going */
+.idea {
+  margin-top: clamp(72px, 13vh, 150px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: var(--s5) var(--s8);
+}
+.idea p {
+  grid-column: 2;
+  max-width: 36em;
+  font-size: var(--t-lg);
+  text-wrap: pretty;
+}
+.idea h2 {
+  grid-row: 1/4;
 }
 footer {
   display: flex;
-  gap: 24px;
-  align-items: center;
-  padding: 24px var(--pad) 40px;
+  gap: var(--s6);
+  padding: var(--s6) var(--side) var(--s7);
+  font-size: var(--t-sm);
 }
-#lang {
-  margin-left: auto;
-  padding: 8px 16px;
-  font:
-    900 16px/1 Maru,
-    sans-serif;
-  color: var(--paper);
-  background: none;
-  border: 2px solid currentColor;
-  border-radius: 3px 12px 3px 12px;
-  cursor: pointer;
+@media (max-width: 900px) {
+  h1 {
+    font-size: clamp(3.4rem, 21vw, 9rem);
+  }
+  #worlds,
+  .idea {
+    grid-template-columns: 1fr;
+  }
+  #worlds .open {
+    min-height: 0;
+    padding-top: var(--s8);
+  }
+  .idea p,
+  .idea h2 {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .idea h2 {
+    margin: 0;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   .button {
     transition: none;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .quiet,
+  #languages,
+  .plate {
+    background: var(--solid);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }

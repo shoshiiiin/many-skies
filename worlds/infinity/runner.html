@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#a9d8ee">
+<title>Infinity</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../assets/tokens.css"><link rel="stylesheet" href="ui/tokens.css"><link rel="stylesheet" href="ui/base.css"><link rel="stylesheet" href="ui/hud.css"><link rel="stylesheet" href="ui/runner.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/"
+  },
+  "integrity": {
+    "https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.core.js": "sha384-mdKeCwPEcbDvzaxwhm+MVuLoMou+E7jQqrs4tmu/n8HBYPGI1kZt0MkJxlMR4zFM",
+    "https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js": "sha384-m8JoFX52V6NGv2usipnlLJKnJfL7IE8dbniPDDCSGSQv3Hm4n6PjfV6syVwfuoRc"
+  }
+}
+</script>
+</head>
+<body data-mode="loading">
+<canvas id="view"></canvas>
+<section id="loader"><p id="load-text" data-t="load" role="status"></p><div class="track"><i id="bar"></i></div></section>
+<section id="title"><h1 data-glass="letters" data-t="title"></h1><p data-t="lead"></p><div class="row" data-glass="vessel" data-parts="button" data-merge="14" data-pour="1"><button id="start" data-t="start"></button></div><div id="keys"></div><div id="touch-help" data-t="touch"></div></section>
+<section id="won"><h2 data-t="wonHead"></h2><p data-t="won"></p><dl data-glass="clear"><div><dt data-t="time"></dt><dd id="won-time"></dd></div><div><dt data-t="best"></dt><dd id="won-best"></dd></div></dl><div class="row" data-glass="vessel" data-parts="button" data-merge="14" data-pour="1"><button id="again" data-t="again"></button><button id="free" data-t="free"></button></div></section>
+<div id="hud"><div id="quest" data-glass="clear"><div id="bells"><i></i><i></i><i></i></div><span id="chase"></span></div><div id="map-ring" data-glass="ring"><canvas id="map" width="320" height="320"></canvas></div><div id="breath" data-glass="vessel" data-parts="div"><span data-t="breath"></span><div></div></div><p id="tip" data-glass="clear" role="status"></p><p id="grab" data-glass="clear" data-t="click"></p><div id="arrow" hidden></div><div id="pads" data-glass="vessel" data-parts="button" data-merge="12"><button id="b-gust" data-t="gust"></button><button id="b-jump" data-t="jump"></button></div></div>
+<button id="sound" type="button" data-glass="clear"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="waves" d="M15.500 9q2.500 3 0 6M18 6.500q5 5.500 0 11" fill="none"/><path class="mute" d="M16 9.500l5 5m0-5l-5 5" fill="none"/></svg></button>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

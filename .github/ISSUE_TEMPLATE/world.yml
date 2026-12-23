@@ -8,7 +8,7 @@ body:
     validations: { required: true }
   - type: textarea
     id: special
-    attributes: { label: What can only this world do?, description: "One rule or power that makes it special. Roofrunner has the two skies." }
+    attributes: { label: What can only this world do?, description: "One rule or power that makes it special. Infinity has the two skies." }
     validations: { required: true }
   - type: textarea
     id: story

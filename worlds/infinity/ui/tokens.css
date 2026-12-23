@@ -1,0 +1,29 @@
+/* What only this world needs: the accent follows the sky, and every character has a colour. */
+:root,
+[data-side='sonne'] {
+  --accent: #ffb84d;
+  --accent-deep: #f0803c;
+}
+[data-side='mond'] {
+  --accent: #a9c4ff;
+  --accent-deep: #6d86e8;
+}
+:root {
+  --sea: #2f7f9c;
+  --give: #ffb84d;
+  --take: #d6457a;
+  --path-village: #ffb84d;
+  --path-rift: #d6457a;
+  --path-free: #5fd0c5;
+  --who-ich: #ffb27a;
+  --who-kiesel: #b9c6ff;
+  --who-haru: #ff9d85;
+  --who-jun: #a9bdf5;
+  --who-pim: #9be3a9;
+  --who-oda: #8fe0cf;
+  --who-vesper: #ff8f9f;
+  --pin-off: #9a97a8;
+  --pin-shut: #5b5a6c;
+  --pin-sealed: #6d4f94;
+  --empty: #7f7c93;
+}

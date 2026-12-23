@@ -2,11 +2,15 @@
 
 **Eine offene Plattform für Browserspiele im Geist der Anime. Viele Welten, gemeinsam gebaut.**
 
-[**Dachläufer im Browser spielen**](https://shoshiiiin.github.io/many-skies/?lang=de) · [Trailer](media/trailer.mp4) · [Welt vorschlagen](https://github.com/shoshiiiin/many-skies/issues/new?template=world.yml) · [English](README.md)
+[**Infinity im Browser spielen**](https://shoshiiiin.github.io/many-skies/?lang=de) · [Trailer](media/trailer.mp4) · [Welt vorschlagen](https://github.com/shoshiiiin/many-skies/issues/new?template=world.yml) · [English](README.md)
 
 Wir sind mit Serien über Ninja, Piraten, Magier und Jäger aufgewachsen. Wir wollen Spiele, die sich so anfühlen, mit eigenen Figuren und eigenen Geschichten, und wir bauen sie offen.
 
 Jede Welt ist ein eigenes Spiel mit eigenem Himmel, eigenen Regeln und eigener Geschichte. Später verbinden Risse die Welten, und deine Figur läuft von einer Geschichte in die nächste.
+
+## Die erste Welt: Infinity
+
+Eine Ninja-Insel mit zwei Himmeln: Dreh jederzeit die Sonne zum Mond. Sechs Häuser, dreißig Fähigkeiten, drei Wege, fünf Enden, sechs Legenden. Das Spiel startet auf Englisch, mit `?lang=de` auf Deutsch. Tastatur, Touch oder Controller.
 
 ## Starten
 

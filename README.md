@@ -2,15 +2,15 @@
 
 **An open platform for anime-inspired browser games. Many worlds, built together.**
 
-![Roofrunner: the hero turns the sun into the moon](media/roofrunner.gif)
+![Infinity: the hero turns the sun into the moon](media/infinity.gif)
 
-[**Play Roofrunner in your browser**](https://shoshiiiin.github.io/many-skies/) · [Watch the trailer](media/trailer.mp4) · [Pitch a world](https://github.com/shoshiiiin/many-skies/issues/new?template=world.yml) · [Contribute](CONTRIBUTING.md) · [Deutsch](README.de.md)
+[**Play Infinity in your browser**](https://shoshiiiin.github.io/many-skies/) · [Watch the trailer](media/trailer.mp4) · [Pitch a world](https://github.com/shoshiiiin/many-skies/issues/new?template=world.yml) · [Contribute](CONTRIBUTING.md) · [Deutsch](README.de.md)
 
 We grew up with shows about ninja, pirates, sorcerers and hunters. We want games that feel like that, with characters and stories of our own, and we want to build them in the open.
 
 Each world is its own game with its own sky, rules and story. Later, rifts connect them, and your character walks from one story into the next.
 
-## The first world: Roofrunner
+## The first world: Infinity
 
 A ninja island, two kilometres wide, with two skies.
 
@@ -19,7 +19,10 @@ A ninja island, two kilometres wide, with two skies.
 - **Six houses, thirty skills.** Your character can learn all of them.
 - **Shadow change.** Become one of six legends, each with their own look and abilities.
 - **Loot, a character creator, fast travel, gliding.**
+- **Music and sound that follow you**, composed in code: every sky, fight and village has its own mood.
+- **An interface of real glass**, bent and lit by the live picture behind it.
 - **Keyboard, touch, and controllers** (Xbox, PlayStation, Luna).
+- **English and German**, open for more languages.
 
 It runs on plain JavaScript and three.js. No build step, no install, no account.
 
@@ -39,7 +42,7 @@ Open http://localhost:4900. `npm test` runs the tests.
 
 | Step | What | State |
 |---|---|---|
-| 1 | One complete world, playable alone | Roofrunner, playable |
+| 1 | One complete world, playable alone | Infinity, playable |
 | 2 | Boss fights with their own character, missions, animal companions | open, help wanted |
 | 3 | A second world by the community | open, [pitch yours](https://github.com/shoshiiiin/many-skies/issues/new?template=world.yml) |
 | 4 | Two players on the same island | open, needs a server design |
@@ -56,7 +59,7 @@ Start with [CONTRIBUTING.md](CONTRIBUTING.md), or look for the label [good first
 
 ## How it was made
 
-Roofrunner was directed by a human and written together with an AI (Claude). That is why this repo has tests and a bot that plays the whole game: check the code, question it, improve it.
+Infinity was directed by a human and written together with an AI (Claude). That is why this repo has tests and a bot that plays the whole game: check the code, question it, improve it.
 
 ## License
 
