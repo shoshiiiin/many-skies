@@ -17,6 +17,8 @@ export const TEXTS = {
       'First come single worlds. Then two of us on the same island. Then rifts that connect the worlds, so your character can travel between their stories.',
     guide: 'How to contribute',
     credits: 'Credits',
+    privacy: 'Privacy',
+    count: 'Visits: {visits} · Players: {players}',
     language: 'Language',
   },
   de: {
@@ -36,6 +38,8 @@ export const TEXTS = {
       'Zuerst einzelne Welten. Dann zu zweit auf derselben Insel. Dann Risse, die die Welten verbinden, damit deine Figur zwischen ihren Geschichten reisen kann.',
     guide: 'So machst du mit',
     credits: 'Mitwirkende und Lizenzen',
+    privacy: 'Datenschutz',
+    count: 'Besuche: {visits} · Gespielt: {players}',
     language: 'Sprache',
   },
 };

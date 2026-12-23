@@ -366,6 +366,12 @@ h1.long {
   font-size: var(--t-md);
   margin-bottom: calc(var(--s3) * -1);
 }
+#title > #count {
+  font-size: var(--t-sm);
+  font-weight: 560;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-soft);
+}
 #help,
 #keys {
   display: flex;

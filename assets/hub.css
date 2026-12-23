@@ -84,6 +84,13 @@ h1[data-window] {
   text-wrap: pretty;
   text-shadow: var(--text-shadow);
 }
+#count {
+  font-size: var(--t-sm);
+  font-weight: 560;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-soft);
+  text-shadow: var(--text-shadow);
+}
 nav {
   display: flex;
   flex-wrap: wrap;

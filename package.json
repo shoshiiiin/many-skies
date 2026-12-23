@@ -10,7 +10,7 @@
   },
   "scripts": {
     "start": "node server.mjs",
-    "test": "node --test \"test/*.test.mjs\" \"worlds/*/test/*.test.mjs\"",
+    "test": "node --test \"test/*.test.mjs\" \"worlds/*/test/*.test.mjs\" \"services/*/test/*.test.mjs\"",
     "format": "npx prettier@3.3.3 --write ."
   }
 }

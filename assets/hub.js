@@ -2,9 +2,15 @@
 import { FALLBACK, NAMES, pickLanguage, withFallback } from './language.js';
 import { TEXTS } from './hub-texts.js';
 import { createLens } from './lens.js';
+import { count, showCount } from './counter.js';
 
 const REPO = 'https://github.com/shoshiiiin/many-skies';
-const LINKS = { repo: REPO, guide: `${REPO}/blob/main/CONTRIBUTING.md`, credits: `${REPO}/blob/main/CREDITS.md` };
+const LINKS = {
+  repo: REPO,
+  guide: `${REPO}/blob/main/CONTRIBUTING.md`,
+  credits: `${REPO}/blob/main/CREDITS.md`,
+  privacy: `${REPO}/blob/main/docs/PRIVACY.md`,
+};
 
 const lang = pickLanguage(Object.keys(TEXTS));
 const t = withFallback(TEXTS[lang], TEXTS[FALLBACK]);
@@ -28,6 +34,8 @@ document.querySelector('#languages').append(
     return link;
   }),
 );
+
+count('visit').then((totals) => showCount(document.querySelector('#count'), totals, t.count, lang));
 
 const worlds = await (await fetch('worlds.json')).json();
 document.querySelector('#play').href = urlOf(worlds[0]);

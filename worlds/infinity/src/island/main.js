@@ -22,6 +22,7 @@ import { createRunner, RUN } from '../chapter/runner.js';
 import { createFight } from '../chapter/combat.js';
 import { createCompanions, createSpirits } from '../chapter/companions.js';
 import { createUi, helpLine } from '../chapter/ui.js';
+import { count, showCount } from '../../../../assets/counter.js';
 import { GOLD, SILVER } from '../palette/chapter.js';
 import { HALF, WATER, SUN_DIR, PLACE } from './terrain.js';
 import { loadLand, landTextures, createGround, createWater, createSolids } from './ground.js';
@@ -52,7 +53,7 @@ import { NODES } from './skills.js';
 import { address } from './look.js';
 import * as stand from './save.js';
 import { TOUGH_BOSS, hardness } from './save.js';
-import { T } from './texts.js';
+import { T, lang } from './texts.js';
 import { LIGHT_COLORS } from '../palette/light.js';
 
 // ---- Constants and page setup
@@ -948,6 +949,7 @@ async function main() {
     state.roleBack = null;
     if (menu.M.creating) {
       keep({ made: true });
+      if (!testing) count('play');
       menu.M.creating = false;
       begin();
       return;
@@ -1689,6 +1691,7 @@ async function main() {
   dress();
   put(START());
   ui.title(get().met);
+  if (!testing) count('visit').then((totals) => showCount($('#count'), totals, T.count, lang));
   step(STEP);
   warm();
   ui.load(1);
